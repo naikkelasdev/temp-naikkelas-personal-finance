@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Naikkelas Finance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#8B5CF6",
+              "primary-dark": "#7C3AED",
+              "primary-light": "#A78BFA",
+              secondary: "#10B981",
+              accent: "#F59E0B",
+              danger: "#EF4444",
+              background: "#F3F4F6",
+              "background-light": "#F3F4F6",
+              "background-dark": "#111827",
+              surface: "#FFFFFF",
+              "card-light": "#FFFFFF",
+              "card-dark": "#1F2937",
+              dark: "#111827",
+              "text-light": "#1F2937",
+              "text-light-muted": "#6B7280",
+              "text-dark": "#F9FAFB",
+              "text-dark-muted": "#9CA3AF",
+            },
+            fontFamily: {
+              sans: ["'Plus Jakarta Sans'", "sans-serif"],
+              display: ["Inter", "sans-serif"],
+            },
+            boxShadow: {
+              'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+              'card': '0 0 0 1px rgba(0,0,0,0.03), 0 2px 8px rgba(0,0,0,0.04)',
+              'glow': '0 0 15px rgba(139, 92, 246, 0.3)',
+            }
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        -webkit-tap-highlight-color: transparent;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      /* Animation classes from new design */
+      .modal-overlay {
+          background-color: rgba(0, 0, 0, 0.5);
+          backdrop-filter: blur(4px);
+      }
+      .bottom-sheet {
+          animation: slideUp 0.3s ease-out;
+      }
+      @keyframes slideUp {
+          from { transform: translateY(100%); }
+          to { transform: translateY(0); }
+      }
+      .scanning-line {
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #8B5CF6, transparent);
+          box-shadow: 0 0 15px #8B5CF6;
+          animation: scan 3s linear infinite;
+          position: absolute;
+          width: 100%;
+          z-index: 20;
+      }
+      @keyframes scan {
+          0% { top: 0%; opacity: 0; }
+          10% { opacity: 1; }
+          90% { opacity: 1; }
+          100% { top: 100%; opacity: 0; }
+      }
+      .corner-border {
+          position: absolute;
+          width: 24px;
+          height: 24px;
+          border-color: #8B5CF6;
+          border-width: 3px;
+      }
+      .shutter-inner {
+          transition: transform 0.1s ease;
+      }
+      .shutter-button:active .shutter-inner {
+          transform: scale(0.85);
+      }
+      .waveform-bar {
+          background-color: rgba(139, 92, 246, 0.4);
+          border-radius: 9999px;
+          width: 6px;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "recharts": "https://esm.sh/recharts@^3.7.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-background text-gray-900 antialiased font-sans select-none">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

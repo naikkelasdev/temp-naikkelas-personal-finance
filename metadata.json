@@ -1,0 +1,8 @@
+{
+  "name": "Naikkelas Finance",
+  "description": "A comprehensive AI-powered personal finance tracker featuring portfolio management, expense analysis, and smart budgeting goals.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ]
+}
